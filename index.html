@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Leulseged Atlaw — CSE Student & Full-Stack Builder</title>
+  <title>Leulseged Atlaw — CSE Student &amp; Full-Stack Builder</title>
+  <meta name="description" content="Portfolio of Leulseged Atlaw — 3rd-year Computer Science & Engineering student at ASTU, Class Representative, and full-stack builder." />
   <style>
     /* =============================================
        1. DESIGN TOKENS — BLACK, LIGHT & AMBER
@@ -45,6 +46,7 @@
        2. BASE RESET & UTILITIES
        ============================================= */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    [hidden] { display: none !important; }
     html { scroll-behavior: smooth; }
     body {
       font-family: var(--sans);
@@ -55,6 +57,10 @@
     }
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; }
+    :focus-visible {
+      outline: 2px solid var(--amber);
+      outline-offset: 2px;
+    }
     .container { width: 100%; max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
     .mono { font-family: var(--mono); }
     .amber { color: var(--amber); }
@@ -188,6 +194,9 @@
       object-fit: cover;
       display: block;
     }
+    .photo-frame img[hidden] {
+      display: none !important;
+    }
     .photo-fallback {
       font-size: 3.75rem;
       font-weight: 800;
@@ -208,7 +217,7 @@
     }
     .photo-frame:hover .photo-overlay,
     .photo-frame:focus-within .photo-overlay { opacity: 1; }
-    .photo-controls { display: flex; gap: 0.75rem; align-items: center; }
+    .photo-controls { display: flex; gap: 0.75rem; align-items: center; min-height: 1.2rem; }
     .link-btn {
       background: none;
       border: none;
@@ -386,7 +395,7 @@
     }
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 1rem;
       margin: 1.75rem 0 2.5rem;
     }
@@ -398,7 +407,9 @@
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
+      transition: border-color 0.2s;
     }
+    .contact-item:hover { border-color: var(--amber); }
     .contact-label {
       font-family: var(--mono);
       font-size: 0.72rem;
@@ -415,6 +426,7 @@
       font-size: 0.72rem;
       padding: 0.2rem 0.55rem;
       border-radius: 6px;
+      flex-shrink: 0;
     }
     .copy-btn:hover { border-color: var(--amber); color: var(--amber); }
     .footer-bottom {
@@ -456,6 +468,7 @@
       width: 32px; height: 32px;
       font-size: 1.1rem;
       line-height: 1;
+      flex-shrink: 0;
     }
     .modal-close:hover { border-color: var(--amber); color: var(--amber-text); }
     .modal-list { padding-left: 1.15rem; color: var(--muted); font-size: 0.92rem; display: grid; gap: 0.35rem; }
@@ -483,6 +496,10 @@
     /* =============================================
        8. RESPONSIVE & PRINT-READY CV
        ============================================= */
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
     @media (max-width: 780px) {
       .nav-links { display: none; }
       .hero-grid { grid-template-columns: 1fr; text-align: left; gap: 2.25rem; }
@@ -490,6 +507,10 @@
       .photo-frame { width: 185px; }
       .projects-grid, .leadership-grid { grid-template-columns: 1fr; }
       .skill-row { grid-template-columns: 1fr; gap: 0.65rem; }
+    }
+
+    @media (max-width: 580px) {
+      .contact-grid { grid-template-columns: 1fr; }
     }
 
     @media print {
@@ -503,7 +524,8 @@
         border-color: #CCCCCC !important;
       }
       .hero, section, footer { padding: 1.1rem 0 !important; }
-      .hero-bio, .project-card p, .role-card p, .status-line, .footer-bottom {
+      .hero-bio, .project-card p, .role-card p, .status-line, .footer-bottom,
+      .tag, .skill-chip, .card-top, .role-meta, .eyebrow, .contact-label {
         color: #333333 !important;
       }
       .photo-frame { width: 120px; border-color: #333333; }
@@ -525,7 +547,7 @@
         <a href="#contact">Contact</a>
       </div>
       <div class="nav-actions">
-        <button class="btn-ghost" id="themeBtn" type="button">Dark</button>
+        <button class="btn-ghost" id="themeBtn" type="button" aria-label="Toggle color theme">Dark</button>
         <button class="btn-ghost" id="printBtn" type="button">Print CV</button>
       </div>
     </div>
@@ -642,8 +664,16 @@
           <a class="contact-value" href="https://github.com/ZEgasicha" target="_blank" rel="noopener">github.com/ZEgasicha ↗</a>
         </div>
         <div class="contact-item">
+          <span class="contact-label">LinkedIn</span>
+          <a class="contact-value" href="https://www.linkedin.com/in/luelseged-kinfe-834ba1348" target="_blank" rel="noopener">luelseged-kinfe ↗</a>
+        </div>
+        <div class="contact-item">
           <span class="contact-label">YouTube</span>
           <a class="contact-value" href="https://www.youtube.com/@LuelsegedAtlaw" target="_blank" rel="noopener">@LuelsegedAtlaw ↗</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Telegram</span>
+          <a class="contact-value" href="https://t.me/ZeGirum2" target="_blank" rel="noopener">@ZeGirum2 ↗</a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -687,7 +717,7 @@
           highlights: [
             "Separate portals for Student, Instructor, Career Office, and Admin workflows",
             "Trial accounts, Career Office registration, profile avatar uploads, and an AI advisor",
-            "Vite frontend deployed on Vercel backed by a Flask + SQLite API on Render"
+            "Vite frontend deployed on Vercel backed by a Flask + SQLite API on Render (first load may take ~30–60s to wake)"
           ],
           tags: ["HTML", "CSS", "JavaScript", "Vite", "Flask", "SQLite", "Vercel", "Render", "Git & GitHub", "VS Code"],
           linkLabel: "Open Live App ↗",
@@ -716,8 +746,8 @@
             "Zero-framework builds designed to load fast and stay easy to read"
           ],
           tags: ["HTML", "CSS", "JavaScript", "Flexbox / Grid", "Git & GitHub", "VS Code"],
-          linkLabel: "View GitHub Profile ↗",
-          linkUrl: "https://github.com/ZEgasicha"
+          linkLabel: "View Bootcamp Repo ↗",
+          linkUrl: "https://github.com/ZEgasicha/CSE-DEV-BOOTCAMP"
         },
         {
           title: "Algorithms & Animation Lab",
@@ -767,6 +797,9 @@
     /* =============================================
        2. STATE & SMALL HELPERS
        ============================================= */
+    const THEME_KEY = "portfolio_theme";
+    const PHOTO_KEY = "portfolio_photo";
+
     let activeCategory = "All";
     let activeSkill = null;
     let toastTimer = null;
@@ -817,7 +850,7 @@
         ? DATA.projects
         : DATA.projects.filter(p => p.category === activeCategory);
 
-      $("projectsGrid").innerHTML = list.map((p, i) => {
+      $("projectsGrid").innerHTML = list.map(p => {
         const index = DATA.projects.indexOf(p);
         const matchesSkill = activeSkill
           ? p.tags.some(t => t.toLowerCase() === activeSkill.toLowerCase())
@@ -923,132 +956,198 @@
     }
 
     $("modalCloseBtn").addEventListener("click", () => modal.close());
-    modal.addEventListener("click", (e) => { if (e.target === modal) modal.close(); });
-
-    /* =============================================
-       5. PROFILE PHOTO UPLOAD (LOCALSTORAGE)
-       ============================================= */
-    function loadSavedPhoto() {
-      const saved = safeGet("la_portfolio_photo");
-      if (saved) {
-        $("photoPreview").src = saved;
-        $("photoPreview").hidden = false;
-        $("photoFallback").hidden = true;
-        $("removePhotoBtn").hidden = false;
-      }
-    }
-
-    $("photoInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      if (!file.type.startsWith("image/")) {
-        showToast("Please pick a valid image file");
-        return;
-      }
-      if (file.size > 2 * 1024 * 1024) {
-        showToast("Keep photo under 2 MB for browser storage");
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        $("photoPreview").src = reader.result;
-        $("photoPreview").hidden = false;
-        $("photoFallback").hidden = true;
-        $("removePhotoBtn").hidden = false;
-        const ok = safeSet("la_portfolio_photo", reader.result);
-        showToast(ok ? "Profile photo saved!" : "Photo loaded (browser storage full)");
-      };
-      reader.readAsDataURL(file);
-      e.target.value = "";
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
     });
 
-    $("removePhotoBtn").addEventListener("click", () => {
-      safeRemove("la_portfolio_photo");
-      $("photoPreview").src = "";
-      $("photoPreview").hidden = true;
-      $("photoFallback").hidden = false;
-      $("removePhotoBtn").hidden = true;
-      showToast("Photo removed");
-    });
-
-    /* =============================================
-       6. THEME TOGGLE, CLOCK, COPY & SCROLL BAR
-       ============================================= */
-    function applyTheme(theme) {
-      if (theme === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-        $("themeBtn").textContent = "Light";
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-        $("themeBtn").textContent = "Dark";
-      }
-    }
-
-    applyTheme(safeGet("la_theme") || "light");
-
-    $("themeBtn").addEventListener("click", () => {
-      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-      const next = isDark ? "light" : "dark";
-      applyTheme(next);
-      safeSet("la_theme", next);
-    });
-
-    $("printBtn").addEventListener("click", () => window.print());
     $("clearSkillBtn").addEventListener("click", () => {
       activeSkill = null;
       renderProjects();
       updateSkillUI();
     });
 
+    /* =============================================
+       5. THEME TOGGLE & PRINT CV
+       ============================================= */
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      if (isDark) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+      }
+      $("themeBtn").textContent = isDark ? "Light" : "Dark";
+    }
+
+    $("themeBtn").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      safeSet(THEME_KEY, next);
+    });
+
+    $("printBtn").addEventListener("click", () => window.print());
+
+    /* =============================================
+       6. COPY TO CLIPBOARD
+       ============================================= */
     document.querySelectorAll(".copy-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        navigator.clipboard.writeText(btn.dataset.copy)
-          .then(() => showToast(`Copied: ${btn.dataset.copy}`))
-          .catch(() => showToast("Copy manually from the text"));
+      btn.addEventListener("click", async () => {
+        const value = btn.dataset.copy;
+        try {
+          await navigator.clipboard.writeText(value);
+          showToast(`Copied: ${value}`);
+        } catch {
+          const area = document.createElement("textarea");
+          area.value = value;
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          document.execCommand("copy");
+          area.remove();
+          showToast(`Copied: ${value}`);
+        }
       });
     });
 
-    // Live Adama dual clock (EAT + traditional Ethiopian 12-hour time)
+    /* =============================================
+       7. ADAMA LIVE CLOCK (EAT + ETHIOPIAN LT)
+       ============================================= */
     function updateClock() {
-      const now = new Date();
-      const eat = new Intl.DateTimeFormat("en-US", {
-        timeZone: "Africa/Addis_Ababa",
-        hour: "numeric",
-        minute: "2-digit",
-        hour12: true
-      }).format(now);
-
       const parts = new Intl.DateTimeFormat("en-US", {
         timeZone: "Africa/Addis_Ababa",
-        hour: "numeric",
+        hour: "2-digit",
         minute: "2-digit",
-        hour12: false
-      }).formatToParts(now);
+        hourCycle: "h23"
+      }).formatToParts(new Date());
 
-      const h24 = parseInt(parts.find(p => p.type === "hour").value, 10) % 24;
-      const min = parts.find(p => p.type === "minute").value;
-      const ethHour = (h24 + 6) % 12 || 12;
+      const hour24 = Number(parts.find(p => p.type === "hour").value) % 24;
+      const minute = parts.find(p => p.type === "minute").value;
+      const period = hour24 >= 12 ? "PM" : "AM";
+      const eatHour = hour24 % 12 || 12;
+      const ltHour = (hour24 + 6) % 12 || 12;
 
-      $("clockText").textContent = `${eat} EAT · ${ethHour}:${min} LT`;
+      $("clockText").textContent = `${eatHour}:${minute} ${period} EAT · ${ltHour}:${minute} LT`;
     }
 
-    updateClock();
-    setInterval(updateClock, 30000);
+    /* =============================================
+       8. PROFILE PHOTO UPLOADER (CLIENT-SIDE)
+       ============================================= */
+    function applyPhoto(src) {
+      const preview = $("photoPreview");
+      const fallback = $("photoFallback");
+      const removeBtn = $("removePhotoBtn");
 
-    // Scroll progress bar
-    window.addEventListener("scroll", () => {
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = max > 0 ? (window.scrollY / max) * 100 : 0;
-      $("scrollProgress").style.width = `${pct}%`;
+      if (src) {
+        preview.src = src;
+        preview.hidden = false;
+        fallback.hidden = true;
+        removeBtn.hidden = false;
+      } else {
+        preview.removeAttribute("src");
+        preview.hidden = true;
+        fallback.hidden = false;
+        removeBtn.hidden = true;
+      }
+    }
+
+    function compressImage(file, maxSize = 512, quality = 0.85) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("Read error"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image"));
+          img.onload = () => {
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    $("photoPreview").addEventListener("error", () => {
+      if ($("photoPreview").hasAttribute("src")) {
+        safeRemove(PHOTO_KEY);
+        applyPhoto(null);
+      }
     });
 
-    // Initialize everything
-    $("yearText").textContent = new Date().getFullYear();
-    loadSavedPhoto();
+    $("photoInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (!file.type.startsWith("image/")) {
+        showToast("Please choose an image file");
+        return;
+      }
+      try {
+        const dataUrl = await compressImage(file);
+        applyPhoto(dataUrl);
+        if (safeSet(PHOTO_KEY, dataUrl)) {
+          showToast("Profile photo saved in this browser");
+        } else {
+          showToast("Photo loaded (storage full — not saved)");
+        }
+      } catch {
+        showToast("Could not load that image");
+      } finally {
+        e.target.value = "";
+      }
+    });
+
+    $("removePhotoBtn").addEventListener("click", () => {
+      safeRemove(PHOTO_KEY);
+      $("photoInput").value = "";
+      applyPhoto(null);
+      showToast("Profile photo removed");
+    });
+
+    /* =============================================
+       9. SCROLL PROGRESS & ACTIVE NAV LINK
+       ============================================= */
+    const navAnchors = Array.from(document.querySelectorAll("#navLinks a"));
+    const observedSections = navAnchors
+      .map(a => document.querySelector(a.getAttribute("href")))
+      .filter(Boolean);
+
+    function handleScroll() {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      $("scrollProgress").style.width = `${pct}%`;
+
+      let currentId = "";
+      for (const sec of observedSections) {
+        if (scrollTop >= sec.offsetTop - 140) {
+          currentId = sec.id;
+        }
+      }
+      navAnchors.forEach(a => {
+        a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`);
+      });
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    /* =============================================
+       10. INITIALIZE
+       ============================================= */
+    applyTheme(safeGet(THEME_KEY) || "light");
+    applyPhoto(safeGet(PHOTO_KEY));
     renderFilters();
     renderProjects();
     renderSkills();
     renderLeadership();
+    updateClock();
+    setInterval(updateClock, 15000);
+    $("yearText").textContent = new Date().getFullYear();
+    handleScroll();
   </script>
 </body>
 </html>
