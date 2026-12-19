@@ -175,7 +175,7 @@
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
 
-    /* Profile Photo Uploader */
+    /* Profile Photo Frame */
     .photo-column { display: flex; flex-direction: column; align-items: center; gap: 0.65rem; }
     .photo-frame {
       position: relative;
@@ -192,6 +192,7 @@
     .photo-frame img {
       width: 100%; height: 100%;
       object-fit: cover;
+      object-position: center top;
       display: block;
     }
     .photo-frame img[hidden] {
@@ -575,16 +576,16 @@
         </div>
       </div>
 
-      <!-- Client-side Photo Uploader -->
+      <!-- Permanent Repo Photo + Optional Local Preview -->
       <div class="photo-column">
         <input type="file" id="photoInput" accept="image/*" hidden />
-        <label class="photo-frame" for="photoInput" title="Click to upload your profile photo">
+        <label class="photo-frame" for="photoInput" title="Click to preview a different profile photo">
           <span class="photo-fallback" id="photoFallback">LA</span>
           <img id="photoPreview" alt="Profile portrait of Leulseged Atlaw" hidden />
-          <span class="photo-overlay">Upload / Change Photo</span>
+          <span class="photo-overlay">Change Photo</span>
         </label>
         <div class="photo-controls">
-          <button class="link-btn" id="removePhotoBtn" type="button" hidden>Remove photo</button>
+          <button class="link-btn" id="removePhotoBtn" type="button" hidden>Reset photo</button>
         </div>
       </div>
     </div>
@@ -799,10 +800,13 @@
        ============================================= */
     const THEME_KEY = "portfolio_theme";
     const PHOTO_KEY = "portfolio_photo";
+    const DEFAULT_PHOTOS = ["./profile.jpg", "./profile.png", "./profile.jpeg", "./profile.webp"];
 
     let activeCategory = "All";
     let activeSkill = null;
     let toastTimer = null;
+    let defaultPhotoIndex = 0;
+    let usingCustomPhoto = false;
 
     const $ = (id) => document.getElementById(id);
 
@@ -1031,25 +1035,51 @@
     }
 
     /* =============================================
-       8. PROFILE PHOTO UPLOADER (CLIENT-SIDE)
+       8. PERMANENT REPO PHOTO + LOCAL OVERRIDE
        ============================================= */
-    function applyPhoto(src) {
+    function showFallback() {
       const preview = $("photoPreview");
-      const fallback = $("photoFallback");
-      const removeBtn = $("removePhotoBtn");
-
-      if (src) {
-        preview.src = src;
-        preview.hidden = false;
-        fallback.hidden = true;
-        removeBtn.hidden = false;
-      } else {
-        preview.removeAttribute("src");
-        preview.hidden = true;
-        fallback.hidden = false;
-        removeBtn.hidden = true;
-      }
+      preview.removeAttribute("src");
+      preview.hidden = true;
+      $("photoFallback").hidden = false;
+      $("removePhotoBtn").hidden = true;
     }
+
+    function loadDefaultPhoto(index = 0) {
+      usingCustomPhoto = false;
+      defaultPhotoIndex = index;
+      if (index >= DEFAULT_PHOTOS.length) {
+        showFallback();
+        return;
+      }
+      const preview = $("photoPreview");
+      preview.hidden = true;
+      preview.src = DEFAULT_PHOTOS[index];
+    }
+
+    function loadCustomPhoto(dataUrl) {
+      usingCustomPhoto = true;
+      const preview = $("photoPreview");
+      preview.hidden = true;
+      preview.src = dataUrl;
+    }
+
+    $("photoPreview").addEventListener("load", () => {
+      if (!$("photoPreview").getAttribute("src")) return;
+      $("photoPreview").hidden = false;
+      $("photoFallback").hidden = true;
+      $("removePhotoBtn").hidden = !usingCustomPhoto;
+    });
+
+    $("photoPreview").addEventListener("error", () => {
+      if (!$("photoPreview").getAttribute("src")) return;
+      if (usingCustomPhoto) {
+        safeRemove(PHOTO_KEY);
+        loadDefaultPhoto(0);
+      } else {
+        loadDefaultPhoto(defaultPhotoIndex + 1);
+      }
+    });
 
     function compressImage(file, maxSize = 512, quality = 0.85) {
       return new Promise((resolve, reject) => {
@@ -1072,13 +1102,6 @@
       });
     }
 
-    $("photoPreview").addEventListener("error", () => {
-      if ($("photoPreview").hasAttribute("src")) {
-        safeRemove(PHOTO_KEY);
-        applyPhoto(null);
-      }
-    });
-
     $("photoInput").addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -1088,11 +1111,11 @@
       }
       try {
         const dataUrl = await compressImage(file);
-        applyPhoto(dataUrl);
+        loadCustomPhoto(dataUrl);
         if (safeSet(PHOTO_KEY, dataUrl)) {
-          showToast("Profile photo saved in this browser");
+          showToast("Preview saved in this browser");
         } else {
-          showToast("Photo loaded (storage full — not saved)");
+          showToast("Preview loaded (storage full)");
         }
       } catch {
         showToast("Could not load that image");
@@ -1104,8 +1127,8 @@
     $("removePhotoBtn").addEventListener("click", () => {
       safeRemove(PHOTO_KEY);
       $("photoInput").value = "";
-      applyPhoto(null);
-      showToast("Profile photo removed");
+      loadDefaultPhoto(0);
+      showToast("Reverted to default photo");
     });
 
     /* =============================================
@@ -1139,7 +1162,12 @@
        10. INITIALIZE
        ============================================= */
     applyTheme(safeGet(THEME_KEY) || "light");
-    applyPhoto(safeGet(PHOTO_KEY));
+    const savedPhoto = safeGet(PHOTO_KEY);
+    if (savedPhoto) {
+      loadCustomPhoto(savedPhoto);
+    } else {
+      loadDefaultPhoto(0);
+    }
     renderFilters();
     renderProjects();
     renderSkills();
